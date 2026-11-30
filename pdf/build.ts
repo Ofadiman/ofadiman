@@ -12,14 +12,15 @@ const A4_WIDTH_IN_PIXELS = 794;
 const inlineFontFiles = async (stylesheetUrl: URL): Promise<string> => {
   const stylesheet = await readFile(stylesheetUrl, "utf8");
   const fileReferences = new Set(
-    stylesheet.match(/\.\/files\/[^)]+\.woff2/g) ?? [],
+    stylesheet.match(/\.\/files\/[^)]+\.woff2?(?=\))/g) ?? [],
   );
   let inlined = stylesheet;
   for (const fileReference of fileReferences) {
     const font = await readFile(new URL(fileReference, stylesheetUrl));
+    const format = fileReference.endsWith(".woff2") ? "woff2" : "woff";
     inlined = inlined.replaceAll(
-      fileReference,
-      `data:font/woff2;base64,${font.toString("base64")}`,
+      `url(${fileReference})`,
+      `url(data:font/${format};base64,${font.toString("base64")})`,
     );
   }
   return inlined;
@@ -104,9 +105,15 @@ const markdown = new MarkdownIt({ typographer: true });
 const readme = await readFile(new URL("README.md", rootDirectory), "utf8");
 const content = markdown.render(readme);
 const title = markdown.renderInline(readme.match(/^# (.+)$/m)?.[1] ?? "Resume");
-const fonts = await inlineFontFiles(
-  new URL(import.meta.resolve("@fontsource-variable/inter")),
-);
+const fonts = (
+  await Promise.all(
+    [400, 500, 600, 700, 800].map((weight) =>
+      inlineFontFiles(
+        new URL(import.meta.resolve(`@fontsource/inter/${weight}.css`)),
+      ),
+    ),
+  )
+).join("\n");
 const styles = await readFile(new URL("styles.css", import.meta.url), "utf8");
 
 const html = `<!doctype html>
