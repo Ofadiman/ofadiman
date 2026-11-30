@@ -52,13 +52,6 @@ const restructure = (): void => {
   }
 
   header.querySelector(":scope > p")?.classList.add("intro");
-  const highlights = header.querySelector(":scope > ul");
-  highlights?.classList.add("highlights");
-  for (const title of highlights?.querySelectorAll(
-    ":scope > li > strong:first-child",
-  ) ?? []) {
-    title.textContent = (title.textContent ?? "").replace(/\.$/, "");
-  }
 
   for (const candidate of main.querySelectorAll("section")) {
     const heading = candidate.querySelector(":scope > h2");

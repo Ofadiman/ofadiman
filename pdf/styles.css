@@ -95,37 +95,6 @@ header h1 {
   line-height: 1.5;
 }
 
-.highlights {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 3mm;
-  margin: 5mm 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.highlights li {
-  margin: 0;
-  padding: 3mm 3.5mm;
-  background: #ffffff;
-  border: 1px solid var(--rule);
-  border-radius: 2.5mm;
-  font-size: 8.75pt;
-  line-height: 1.5;
-}
-
-.highlights li:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
-.highlights strong {
-  display: block;
-  margin-bottom: 1mm;
-  color: var(--accent);
-  font-size: 9.5pt;
-  font-weight: 650;
-}
-
 main {
   padding: 2mm var(--page-inline) 15mm;
 }
