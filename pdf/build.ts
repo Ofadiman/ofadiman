@@ -41,7 +41,9 @@ const restructure = (): void => {
   document.body.replaceChildren(header, main);
 
   const name = header.querySelector(":scope > h1");
-  const [fullName, ...headlineParts] = (name?.textContent ?? "").split(" | ");
+  const headingText = name?.textContent ?? "";
+  document.title = headingText || "Resume";
+  const [fullName, ...headlineParts] = headingText.split(" | ");
   if (name && fullName && headlineParts.length > 0) {
     const headline = document.createElement("span");
     headline.className = "headline";
@@ -104,7 +106,6 @@ const restructure = (): void => {
 const markdown = new MarkdownIt({ typographer: true });
 const readme = await readFile(new URL("README.md", rootDirectory), "utf8");
 const content = markdown.render(readme);
-const title = markdown.renderInline(readme.match(/^# (.+)$/m)?.[1] ?? "Resume");
 const fonts = (
   await Promise.all(
     [400, 500, 600, 700, 800].map((weight) =>
@@ -120,7 +121,6 @@ const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>${title}</title>
 <style>${fonts}</style>
 <style>${styles}</style>
 </head>
