@@ -186,10 +186,6 @@ export const resume = {
   ],
   languages: [
     { name: "Polish", proficiency: "native" },
-    {
-      name: "English",
-      proficiency:
-        "full professional proficiency, with clients from France, Norway, and the USA",
-    },
+    { name: "English", proficiency: "C1" },
   ],
 } as const satisfies Resume;

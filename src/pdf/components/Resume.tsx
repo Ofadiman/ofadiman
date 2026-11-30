@@ -64,12 +64,11 @@ export const Resume = ({ resume }: { resume: ResumeData }) => (
           />
         </Section>
         <Section title="Languages">
-          <Text>
-            {resume.languages
-              .map(({ name, proficiency }) => `${name} (${proficiency})`)
-              .join(", ")}
-            .
-          </Text>
+          <PdfList
+            items={resume.languages.map(({ name, proficiency }) => (
+              <Text>{`${name} (${proficiency})`}</Text>
+            ))}
+          />
         </Section>
       </View>
     </Page>

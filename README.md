@@ -81,4 +81,5 @@ Stack: React, React Native, Redux, Redux Toolkit, TypeScript, Node.js, Nest.js, 
 
 ## Languages
 
-Polish (native), English (full professional proficiency, with clients from France, Norway, and the USA).
+- Polish (native)
+- English (C1)
