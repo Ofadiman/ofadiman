@@ -8,5 +8,5 @@ pre-commit:
       stage_fixed: true
 
     - name: typescript
-      glob: ["*.ts", "tsconfig.json", "package.json", "pnpm-lock.yaml"]
+      glob: ["*.ts", "*.tsx", "tsconfig.json", "package.json", "pnpm-lock.yaml"]
       run: mise exec -- pnpm run typescript:check

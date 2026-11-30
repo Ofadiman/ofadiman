@@ -4,35 +4,25 @@ Run every `node` and `pnpm` command through `mise exec --`, for example `mise ex
 
 Keep `.npmrc`; it pins the public npm registry.
 
-If Chromium is missing, install it with `mise exec -- pnpm exec playwright install --only-shell chromium`. Installing deletes cached Playwright browsers that no installed Playwright version references, so tell the user when it removes any.
-
-Node runs `pdf/build.ts` directly by stripping types, so use only erasable TypeScript syntax: no `enum`, `namespace`, or constructor parameter properties. `erasableSyntaxOnly` in `tsconfig.json` enforces this.
+`build:pdf` runs `src/pdf/generate.ts` through `tsx`. Use erasable TypeScript syntax. `erasableSyntaxOnly` in `tsconfig.json` enforces this.
 
 Before finishing a change, run the `typescript:check` and `prettier:check` scripts. `.tmp/` holds the user's scratch files and is excluded from Prettier; leave it alone.
 
 # README.md
 
-`README.md` is published twice: GitHub shows it on the public profile at https://github.com/Ofadiman, and `build:pdf` turns it into the PDF resume. GitHub strips all styling, so the visual design lives only in `pdf/styles.css`.
+GitHub shows `README.md` on the public profile at https://github.com/Ofadiman. The PDF build reads `src/resume.ts`. Update both files when changing resume content.
 
 Every number in the README must be measured, not estimated. Ask the user for numbers you can't measure.
 
-Write straight quotes and apostrophes in the README. The markdown-it typographer turns them into curly ones in the PDF.
+Write straight quotes and apostrophes in the README and resume source. The markdown-it typographer handles punctuation in the PDF's Markdown blocks.
 
 # PDF layout
 
-The `restructure` function in `pdf/build.ts` rearranges the rendered README, so the PDF layout depends on these README conventions:
+`src/pdf/components/ResumeDocument.tsx` assembles the resume. Each component defines its own styles, and `src/pdf/theme.ts` provides shared styles, colors, and font subsets. `src/pdf/components/Markdown.tsx` renders the AI section and job highlights from Markdown. Keep text in reading order in the component tree so applicant tracking systems can extract it correctly.
 
-- Everything before the first `##` becomes the header. The `#` heading is the title and the PDF document title. In a `# Name | Headline` heading, the PDF shows the headline on its own line below the name. The first paragraph is the intro.
-- The list under `## Contact` moves below the title as one row, and the `Contact` heading disappears.
-- Each job is a `### [Company](url)` heading followed by a `**Role** | dates` paragraph. The dates move to the right of the company name.
-- A job's `Stack:` line is a paragraph after its list, separated by a blank line, not a list item. The PDF styles the paragraph right after a job's list as muted text.
-- Two lists separated only by a blank line merge into one list, so put a heading between them.
+`src/pdf/generate.ts` registers the static Inter Latin and Latin Extended font subsets. Both are needed for the resume's English and Polish text.
 
-`restructure` runs inside the page through `page.evaluate`, so it can't use imports or variables from module scope.
-
-Don't use `position: relative` or `position: absolute` in `pdf/styles.css`. Chromium paints positioned elements in a later layer, which moves their text out of reading order in the PDF and breaks text extraction for applicant tracking systems. The job timeline is drawn with background gradients for this reason.
-
-The page height is measured from the rendered content, so the PDF is always a single page 210mm wide. Verify a build in two ways: open `dist/resume.pdf` with the Read tool to inspect it visually, and confirm `LC_ALL=C grep --text --only-matching '/MediaBox *\[[^]]*\]' dist/resume.pdf` prints exactly one line. A second page means the height was measured before the layout settled, for example before fonts loaded. `dist/` is git-ignored; never commit the PDF.
+React-pdf sizes the page height to the content and uses a fixed width of 210 mm. Inspect `dist/resume.pdf` visually and confirm `LC_ALL=C grep --text --only-matching '/MediaBox *\[[^]]*\]' dist/resume.pdf` prints exactly one line. When changing the layout, also verify text extraction order and link targets. `dist/` is git-ignored. Never commit the PDF.
 
 # Git hooks
 
