@@ -150,6 +150,7 @@ try {
     height: `${height + 1}px`,
     margin: { top: "0", right: "0", bottom: "0", left: "0" },
     printBackground: true,
+    tagged: true,
   });
   console.log(`Wrote ${pdfOutputPath} (210mm × ${height}px)`);
 } finally {
