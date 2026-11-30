@@ -9,9 +9,9 @@ export const colors = {
   white: "#ffffff",
 } as const;
 
-export const interSubsets = {
-  Inter: "latin",
-  "Inter Latin Extended": "latin-ext",
+export const robotoSubsets = {
+  Roboto: "latin",
+  "Roboto Latin Extended": "latin-ext",
 } as const;
 
 export const pageMargin = "16mm";

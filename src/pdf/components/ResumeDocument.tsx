@@ -7,7 +7,7 @@ import {
   View,
 } from "@react-pdf/renderer";
 import type { Resume } from "../../resume.ts";
-import { colors, interSubsets, pageMargin, sharedStyles } from "../theme.ts";
+import { colors, pageMargin, robotoSubsets, sharedStyles } from "../theme.ts";
 import { Header } from "./Header.tsx";
 import { Job } from "./Job.tsx";
 import { Markdown } from "./Markdown.tsx";
@@ -17,7 +17,7 @@ import { Section } from "./Section.tsx";
 const styles = StyleSheet.create({
   page: {
     color: colors.ink,
-    fontFamily: Object.keys(interSubsets),
+    fontFamily: Object.keys(robotoSubsets),
     fontSize: 9.5,
     lineHeight: 1.55,
   },

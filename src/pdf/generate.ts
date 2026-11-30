@@ -4,21 +4,21 @@ import { fileURLToPath } from "node:url";
 import { Font, renderToFile } from "@react-pdf/renderer";
 import { createElement, type JSX } from "react";
 import { ResumeDocument } from "./components/ResumeDocument.tsx";
-import { interSubsets } from "./theme.ts";
+import { robotoSubsets } from "./theme.ts";
 import { resume } from "../resume.ts";
 
 const outputDirectory = new URL("../../dist/", import.meta.url);
 const output = new URL("resume.pdf", outputDirectory);
 const temporaryOutput = new URL(`.resume-${randomUUID()}.pdf`, outputDirectory);
 
-for (const [family, subset] of Object.entries(interSubsets)) {
+for (const [family, subset] of Object.entries(robotoSubsets)) {
   Font.register({
     family,
     fonts: [400, 600, 700, 800].flatMap((fontWeight) =>
       (["normal", "italic"] as const).map((fontStyle) => ({
         src: fileURLToPath(
           import.meta.resolve(
-            `@fontsource/inter/files/inter-${subset}-${fontWeight}-${fontStyle}.woff`,
+            `@fontsource/roboto/files/roboto-${subset}-${fontWeight}-${fontStyle}.woff`,
           ),
         ),
         fontWeight,

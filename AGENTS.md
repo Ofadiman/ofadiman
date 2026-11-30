@@ -20,7 +20,7 @@ Write straight quotes and apostrophes in the README and resume source. The markd
 
 `src/pdf/components/ResumeDocument.tsx` assembles the resume. Each component defines its own styles, and `src/pdf/theme.ts` provides shared styles, colors, and font subsets. `src/pdf/components/Markdown.tsx` renders the AI section and job highlights from Markdown. Keep text in reading order in the component tree so applicant tracking systems can extract it correctly.
 
-`src/pdf/generate.ts` registers the static Inter Latin and Latin Extended font subsets. Both are needed for the resume's English and Polish text.
+`src/pdf/generate.ts` registers the static Roboto Latin and Latin Extended font subsets. Both are needed for the resume's English and Polish text.
 
 React-pdf sizes the page height to the content and uses a fixed width of 210 mm. Inspect `dist/resume.pdf` visually and confirm `LC_ALL=C grep --text --only-matching '/MediaBox *\[[^]]*\]' dist/resume.pdf` prints exactly one line. When changing the layout, also verify text extraction order and link targets. `dist/` is git-ignored. Never commit the PDF.
 

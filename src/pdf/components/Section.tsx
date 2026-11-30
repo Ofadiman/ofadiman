@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
   },
   sectionRule: {
     position: "relative",
-    top: -2,
+    top: -2.2,
   },
 });
 
