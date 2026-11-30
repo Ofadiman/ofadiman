@@ -1,11 +1,12 @@
 import { StyleSheet } from "@react-pdf/renderer";
 
 export const colors = {
-  ink: "#1c1a27",
-  muted: "#5f5b70",
-  accent: "#5b3fd1",
-  accentSoft: "#f4f1ff",
-  rule: "#e7e3f3",
+  ink: "#18181b",
+  muted: "#52525c",
+  accent: "#432dd7",
+  accentSoft: "#eef2ff",
+  rule: "#e0e7ff",
+  linkUnderline: "#a3b3ff",
   white: "#ffffff",
 } as const;
 
@@ -22,7 +23,7 @@ export const sharedStyles = StyleSheet.create({
   },
   link: {
     color: colors.ink,
-    textDecorationColor: "#bdb2ed",
+    textDecorationColor: colors.linkUnderline,
     textDecoration: "underline",
   },
 });
