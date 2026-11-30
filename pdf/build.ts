@@ -1,11 +1,12 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
 import { chromium } from "playwright";
 
 const rootDirectory = new URL("../", import.meta.url);
 const outputDirectory = new URL("dist/", rootDirectory);
 const htmlOutput = new URL("resume.html", outputDirectory);
-const pdfOutput = new URL("resume.pdf", outputDirectory);
+const pdfOutputPath = fileURLToPath(new URL("resume.pdf", outputDirectory));
 const A4_WIDTH_IN_PIXELS = 794;
 
 const inlineFontFiles = async (stylesheetUrl: URL): Promise<string> => {
@@ -137,13 +138,13 @@ try {
   await mkdir(outputDirectory, { recursive: true });
   await writeFile(htmlOutput, await page.content());
   await page.pdf({
-    path: pdfOutput.pathname,
+    path: pdfOutputPath,
     width: "210mm",
     height: `${height + 1}px`,
     margin: { top: "0", right: "0", bottom: "0", left: "0" },
     printBackground: true,
   });
-  console.log(`Wrote ${pdfOutput.pathname} (210mm × ${height}px)`);
+  console.log(`Wrote ${pdfOutputPath} (210mm × ${height}px)`);
 } finally {
   await browser.close();
 }
