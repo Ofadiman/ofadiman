@@ -6,7 +6,7 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
-import type { Resume } from "../../resume.ts";
+import type { Resume as ResumeData } from "../../resume.ts";
 import { colors, pageMargin, robotoSubsets, sharedStyles } from "../theme.ts";
 import { Header } from "./Header.tsx";
 import { Job } from "./Job.tsx";
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
   },
 });
 
-export const ResumeDocument = ({ resume }: { resume: Resume }) => (
+export const Resume = ({ resume }: { resume: ResumeData }) => (
   <Document title={`${resume.name} | ${resume.headline}`} language="en">
     <Page size={{ width: "210mm" }} style={styles.page}>
       <Header resume={resume} />

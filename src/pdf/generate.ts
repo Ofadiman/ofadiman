@@ -3,7 +3,7 @@ import { mkdir, rename, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { Font, renderToFile } from "@react-pdf/renderer";
 import { createElement, type JSX } from "react";
-import { ResumeDocument } from "./components/ResumeDocument.tsx";
+import { Resume } from "./components/Resume.tsx";
 import { robotoSubsets } from "./theme.ts";
 import { resume } from "../resume.ts";
 
@@ -31,7 +31,7 @@ Font.registerHyphenationCallback((word) => [word]);
 
 await mkdir(outputDirectory, { recursive: true });
 try {
-  const document: JSX.Element = createElement(ResumeDocument, { resume });
+  const document: JSX.Element = createElement(Resume, { resume });
   await renderToFile(document, fileURLToPath(temporaryOutput));
   await rename(temporaryOutput, output);
 } finally {
