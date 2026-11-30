@@ -7,7 +7,7 @@ import {
   View,
 } from "@react-pdf/renderer";
 import type { Resume as ResumeData } from "../../resume.ts";
-import { colors, pageMargin, robotoSubsets, sharedStyles } from "../theme.ts";
+import { colors, robotoSubsets, sharedStyles } from "../theme.ts";
 import { Header } from "./Header.tsx";
 import { Job } from "./Job.tsx";
 import { Markdown } from "./Markdown.tsx";
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
   },
   main: {
     paddingTop: "10mm",
-    paddingHorizontal: pageMargin,
+    paddingHorizontal: "16mm",
     paddingBottom: "15mm",
     gap: "8mm",
   },

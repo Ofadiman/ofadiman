@@ -10,12 +10,12 @@ import {
   View,
 } from "@react-pdf/renderer";
 import type { Resume } from "../../resume.ts";
-import { colors, pageMargin } from "../theme.ts";
+import { colors } from "../theme.ts";
 
 const styles = StyleSheet.create({
   header: {
     paddingTop: "15mm",
-    paddingHorizontal: pageMargin,
+    paddingHorizontal: "16mm",
     paddingBottom: "9mm",
     borderBottomWidth: 0.75,
     borderBottomColor: colors.rule,

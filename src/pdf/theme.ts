@@ -14,8 +14,6 @@ export const robotoSubsets = {
   "Roboto Latin Extended": "latin-ext",
 } as const;
 
-export const pageMargin = "16mm";
-
 export const sharedStyles = StyleSheet.create({
   rule: {
     flexGrow: 1,
