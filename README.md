@@ -7,14 +7,14 @@ I direct AI agents to write the code, while I own the design, review changes, an
 - GitHub: [Ofadiman](https://github.com/ofadiman)
 - LinkedIn: [Szymon Jaworski](https://www.linkedin.com/in/szymon-jaworski-674112205/)
 
-## Working with AI agents
+## Working with AI Agents
 
 - I maintain an `AGENTS.md` that routes agents to the project documentation written for them, so they load only what a task needs and use less context.
 - I maintain a set of custom skills that automate the tasks we repeat in the project.
 - I maintain a Docker Compose environment that runs the whole stack locally, with instructions for using it, so agents can test their work on a real, live system.
 - I use git worktrees to run agents on several tasks at a time.
 
-## My professional experience
+## My Professional Experience
 
 ### [Splunk](https://www.linkedin.com/company/splunk/)
 

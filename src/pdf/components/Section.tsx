@@ -14,11 +14,10 @@ const styles = StyleSheet.create({
     fontSize: 9,
     fontWeight: 700,
     letterSpacing: 1.08,
-    textTransform: "uppercase",
   },
   sectionRule: {
     position: "relative",
-    top: -2.2,
+    top: -1.8,
   },
 });
 

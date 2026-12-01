@@ -34,10 +34,10 @@ export const Resume = ({ resume }: { resume: ResumeData }) => (
     <Page size={{ width: "210mm" }} style={styles.page}>
       <Header resume={resume} />
       <View style={styles.main}>
-        <Section title="Working with AI agents">
+        <Section title="Working with AI Agents">
           <Markdown source={resume.ai} />
         </Section>
-        <Section title="My professional experience">
+        <Section title="My Professional Experience">
           {resume.experience.map((job, index) => (
             <Job
               key={`${job.company}-${job.startDate}`}
