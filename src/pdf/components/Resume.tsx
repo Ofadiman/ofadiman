@@ -34,7 +34,7 @@ export const Resume = ({ resume }: { resume: ResumeData }) => (
     <Page size={{ width: "210mm" }} style={styles.page}>
       <Header resume={resume} />
       <View style={styles.main}>
-        <Section title="Working with AI Agents">
+        <Section title="How I orchestrate agents">
           <Markdown source={resume.ai} />
         </Section>
         <Section title="My Professional Experience">

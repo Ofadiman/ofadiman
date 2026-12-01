@@ -44,7 +44,7 @@ export const resume = {
   name: "Szymon Jaworski",
   headline: "Software Engineer",
   intro:
-    "I direct AI agents to write the code, while I own the design, review changes, and decide what gets merged. I create unit, integration, and E2E tests and aim for near-complete code coverage. I enforce coding best practices with automated tools such as TypeScript, ESLint, Prettier, and Stylelint, and pre-commit hooks run these checks so agents commit only high-quality code. The CI/CD pipelines I maintain ensure that the changes we merge are safe for production.",
+    "I lead frontend development for Agent Management in Splunk Enterprise, building with React and TypeScript. I contribute to Go backends and help backend engineers shape OpenAPI contracts for frontend clients. I own the design and code review while delegating repetitive implementation work to coding agents.",
   contacts: [
     { label: "GitHub", text: "Ofadiman", url: "https://github.com/ofadiman" },
     {
@@ -53,25 +53,26 @@ export const resume = {
       url: "https://www.linkedin.com/in/szymon-jaworski-674112205/",
     },
   ],
-  ai: `- I maintain an \`AGENTS.md\` that routes agents to the project documentation written for them, so they load only what a task needs and use less context.
-- I maintain a set of custom skills that automate the tasks we repeat in the project.
-- I maintain a Docker Compose environment that runs the whole stack locally, with instructions for using it, so agents can test their work on a real, live system.
-- I use git worktrees to run agents on several tasks at a time.`,
+  ai: `- I maintain an \`AGENTS.md\` that points agents to the project documentation each task requires.
+- I maintain custom skills that automate recurring project tasks.
+- I maintain and document a Docker Compose environment so agents can test changes against the full stack locally.
+- I write unit, integration, and end-to-end tests and run automated checks through pre-commit hooks and the CI/CD pipelines I maintain.
+- I use Git worktrees to run agents on separate tasks in parallel.`,
   experience: [
     {
       company: "Splunk",
       url: "https://www.linkedin.com/company/splunk/",
       role: "Software Engineer",
       startDate: "2023-11",
-      highlights: `- Frontend tech lead for Agent Management in Splunk Enterprise since January 2026. I set the technical direction, scope work for other engineers, partner with product management, design, and product security, and handle customer issues that cross the UI and the backend.
-- Review code from engineers at every level, from interns to senior engineers, and guide interns and junior engineers through building features.
-- Built the UI for remote configuration of OpenTelemetry Collectors with configuration sets, shipped in Splunk Enterprise 10.6, and co-authored its design.
-- Built the app content previewer in Splunk Enterprise 10.4 end to end: the design, the Go API, the React UI, integration tests, and the security review. Administrators browse deployment app files in the browser instead of logging in to the server. It was the team's first feature built almost entirely by AI agents.
-- Built the server class configuration viewer in Splunk Enterprise 10.4, both the Go endpoints and the UI. It shows the merged \`serverclass.conf\` settings that btool resolves, without SSH access to the host.
-- Built the frontend of the effective configuration view on the agent details page, which shows the merged btool output of an agent's configuration files such as \`inputs.conf\` and \`outputs.conf\`. I virtualized its list so it stays fast for configurations thousands of lines long.
-- Built the new server class wizard, which replaced separate flows for creating a server class, assigning apps, and assigning agents with one guided flow that previews the result.
-- One of the main frontend engineers on the React and TypeScript rewrite of the legacy deployment server UI, shipped as Agent Management in Splunk Enterprise 9.4. I built the agents table, the applications pages, data fetching, and type-safe routing, and wrote the initial OpenAPI specification for the new Go backend.
-- Drove the removal of the legacy UI in Splunk Enterprise 10.1 across three codebases, and recreated its test scenarios in the Cypress E2E suite.`,
+      highlights: `- Frontend tech lead for Agent Management since January 2026. Set technical direction, scope engineering work, partner with product management, design, and product security, and handle customer issues spanning the UI and backend.
+- Built key parts of Agent Management, the React and TypeScript rewrite of the legacy deployment server UI shipped in Splunk Enterprise 9.4. Implemented the agents table, application pages, data fetching, and type-safe routing, and wrote the initial OpenAPI specification for the Go backend.
+- Built the app content previewer in Splunk Enterprise 10.4 so administrators can browse deployment app files without logging in to the server. Owned the design, Go API, React UI, integration tests, and security review for the team's first feature implemented almost entirely by AI agents.
+- Co-authored the design and built the UI for remotely configuring OpenTelemetry Collectors through configuration sets in Splunk Enterprise 10.6.
+- Led the removal of the legacy UI across three codebases in Splunk Enterprise 10.1 and recreated its test scenarios in Cypress.
+- Built the Go endpoints and UI for the server class configuration viewer in Splunk Enterprise 10.4. Administrators can inspect the merged \`serverclass.conf\` settings resolved by \`btool\` without SSH access.
+- Built the UI that shows the effective configuration of an agent, including merged \`btool\` output for files such as \`inputs.conf\` and \`outputs.conf\`. Virtualized the list to keep it responsive with configurations thousands of lines long.
+- Combined server class creation, app assignment, and agent assignment into one guided wizard that previews the result.
+- Review code from interns through senior engineers and mentor interns and junior engineers as they build features.`,
       stack: [
         "React",
         "TypeScript",
@@ -93,11 +94,11 @@ export const resume = {
       role: "Software Engineer",
       startDate: "2022-12",
       endDate: "2023-10",
-      highlights: `- Moved a Next.js application to a custom server-side rendering framework built on Fastify and React. Together with the team, I migrated the home and article pages of TVN's core news services, including TVN24, Uwaga!, Dzień Dobry TVN, and TVN Style, and built the React components those pages render.
-- Built the integration with the ad service that serves revenue-generating ads on those pages: code that builds site maps from article parameters, sends them to the ad service so it knows where to place ads, and renders the ads on the page.
-- Migrated the CI/CD of the React component library from Jenkins to GitHub Actions, which sped up builds and cut pipeline maintenance.
-- Implemented user-interaction analytics for server-side rendered React applications with Google Tag Manager and Google Analytics 4.
-- Added OpenTelemetry distributed tracing to Go applications built on Gin and Node.js applications built on Fastify, to help find performance bottlenecks.`,
+      highlights: `- Helped migrate the home and article pages for TVN24, Uwaga!, Dzień Dobry TVN, and TVN Style from Next.js to custom server-side rendering with Fastify and React. Built the React components for those pages.
+- Integrated the service that serves ads on TVN's news pages. Built site maps from article parameters, sent them to the service for ad placement, and rendered the ads.
+- Moved the React component library's CI/CD from Jenkins to GitHub Actions, speeding up builds and reducing pipeline maintenance.
+- Instrumented server-rendered React applications to track user interactions with Google Tag Manager and Google Analytics 4.
+- Added OpenTelemetry distributed tracing to Go (Gin) and Node.js (Fastify) applications to identify performance bottlenecks.`,
       stack: [
         "React",
         "Node.js",
@@ -117,8 +118,8 @@ export const resume = {
       role: "Software Engineer",
       startDate: "2022-03",
       endDate: "2022-11",
-      highlights: `- Built a booking service for reserving and renting spaces, one of the core backend services of a SaaS platform that controls access to IoT devices.
-- Built a virtual key service for issuing permission-based access keys to IoT devices such as smart doors.`,
+      highlights: `- Built a core booking service that lets users reserve and rent spaces on a SaaS platform for IoT access.
+- Built a service that issues virtual keys for permission-based access to IoT devices such as smart doors.`,
       stack: ["TypeScript", "Node.js", "Nest.js", "PostgreSQL"],
       patterns: ["DDD", "CQRS", "Event Sourcing"],
     },
@@ -128,8 +129,8 @@ export const resume = {
       role: "Software Engineer",
       startDate: "2021-04",
       endDate: "2022-02",
-      highlights: `- Built the backend of a payment processing microservice with a direct SEPA integration.
-- Built a REST API with admin features for creating fundraising campaigns for non-governmental organizations.
+      highlights: `- Built the backend for a payment processing microservice that integrates directly with SEPA.
+- Built a REST API that lets administrators create fundraising campaigns for non-governmental organizations.
 - Built an internal Slack chatbot that automates employees' everyday tasks.
 - Provisioned AWS infrastructure with Terraform, including S3 buckets and Cognito user pools.`,
       stack: [
@@ -150,8 +151,8 @@ export const resume = {
       role: "Junior Software Engineer",
       startDate: "2020-07",
       endDate: "2021-03",
-      highlights: `- Built the mobile app of a SaaS CRM system on top of its existing platform.
-- Built an admin panel for managing all of the application's resources, with charts for data visualization.`,
+      highlights: `- Built a React Native mobile app for an existing SaaS CRM platform.
+- Built an admin panel for managing CRM resources and visualizing data in charts.`,
       stack: [
         "React",
         "React Native",
