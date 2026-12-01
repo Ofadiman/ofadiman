@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 25,
     fontWeight: 800,
-    lineHeight: 1.1,
+    lineHeight: 1.2,
     letterSpacing: -0.625,
   },
   headline: {
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
     color: colors.accent,
     fontSize: 13,
     fontWeight: 600,
-    lineHeight: 1.1,
+    lineHeight: 1.2,
     letterSpacing: -0.065,
   },
   contacts: {

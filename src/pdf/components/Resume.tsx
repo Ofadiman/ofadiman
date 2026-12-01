@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
     fontFamily: Object.keys(robotoSubsets),
     fontSize: 9.5,
-    lineHeight: 1.55,
+    lineHeight: 1.5,
   },
   main: {
     paddingTop: "10mm",
