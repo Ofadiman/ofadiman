@@ -28,7 +28,7 @@ I lead frontend development for Agent Management in Splunk Enterprise, building 
 - Built the app content previewer in Splunk Enterprise 10.4 so administrators can browse deployment app files without logging in to the server. Owned the design, Go API, React UI, integration tests, and security review for the team's first feature implemented almost entirely by AI agents.
 - Combined server class creation, app assignment, and agent assignment into one guided wizard that previews the result.
 - Led the removal of the legacy UI across three codebases in Splunk Enterprise 10.1 and recreated its test scenarios in Cypress.
-- Built the UI that shows the effective configuration of an agent, including merged `btool` output for files such as `inputs.conf` and `outputs.conf`. Virtualized the list to keep it responsive with configurations thousands of lines long.
+- Built the UI that shows the effective configuration of an agent, including merged `btool` output for files such as `inputs.conf` and `outputs.conf`.
 - Built key parts of Agent Management, the React and TypeScript rewrite of the legacy deployment server UI shipped in Splunk Enterprise 9.4. Implemented the agents table, application pages, data fetching, and type-safe routing, and wrote the initial OpenAPI specification for the Go backend.
 
 Stack: React, TypeScript, TanStack Query, Zod, Splunk UI, Storybook, Cypress, Go, OpenAPI, Docker, Claude Code, Codex.

@@ -1,4 +1,5 @@
 import { Link, StyleSheet, Text, View } from "@react-pdf/renderer";
+import { formatMonth } from "../../formatMonth.ts";
 import type { Resume } from "../../resume.ts";
 import { colors } from "../theme.ts";
 import { Markdown } from "./Markdown.tsx";
@@ -71,15 +72,6 @@ const styles = StyleSheet.create({
     fontSize: 8.75,
   },
 });
-
-const monthFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
-
-const formatMonth = (date: string) =>
-  monthFormat.format(new Date(`${date}-01T00:00:00Z`));
 
 export const Job = ({
   job,

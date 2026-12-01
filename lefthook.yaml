@@ -1,8 +1,8 @@
 pre-commit:
-  parallel: true
   skip: [merge, rebase]
   jobs:
     - name: prettier
+      exclude: README.md
       file_types: ["not symlink"]
       run: mise exec -- pnpm exec prettier --write --ignore-unknown {staged_files}
       stage_fixed: true
@@ -10,3 +10,13 @@ pre-commit:
     - name: typescript
       glob: ["*.ts", "*.tsx", "tsconfig.json", "package.json", "pnpm-lock.yaml"]
       run: mise exec -- pnpm run typescript:check
+
+    - name: readme
+      glob:
+        - src/resume.ts
+        - src/md.ts
+        - src/formatMonth.ts
+        - prettier.config.ts
+        - package.json
+        - pnpm-lock.yaml
+      run: mise exec -- pnpm run build:md && git add -- README.md
