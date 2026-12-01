@@ -11,8 +11,10 @@ I lead frontend development for Agent Management in Splunk Enterprise, building 
 
 - I maintain an `AGENTS.md` that points agents to the project documentation each task requires.
 - I maintain custom skills that automate recurring project tasks.
-- I maintain and document a Docker Compose environment so agents can test changes against the full stack locally.
-- I write unit, integration, and end-to-end tests and run automated checks through pre-commit hooks and the CI/CD pipelines I maintain.
+- I maintain and document a local Docker Compose environment where agents test their changes against the full stack and share screenshots or videos showing the result in action.
+- I write unit, integration, and end-to-end tests.
+- I run formatting, lint, and type checks using Prettier, ESLint, Stylelint, and TypeScript.
+- I maintain CI/CD pipelines that validate changes before they reach production.
 - I use Git worktrees to run agents on separate tasks in parallel.
 
 ## My Professional Experience
