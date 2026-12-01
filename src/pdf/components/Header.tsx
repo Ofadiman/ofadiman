@@ -17,8 +17,6 @@ const styles = StyleSheet.create({
     paddingTop: "15mm",
     paddingHorizontal: "16mm",
     paddingBottom: "9mm",
-    borderBottomWidth: 0.75,
-    borderBottomColor: colors.rule,
   },
   headerBackground: {
     position: "absolute",
