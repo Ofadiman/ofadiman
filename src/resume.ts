@@ -53,13 +53,13 @@ export const resume = {
       url: "https://www.linkedin.com/in/szymon-jaworski-674112205/",
     },
   ],
-  ai: `- I maintain an \`AGENTS.md\` that points agents to the project documentation each task requires.
-- I maintain custom skills that automate recurring project tasks.
-- I maintain Docker Compose environment where agents test their changes against the live application and share screenshots or videos showing the result in action.
-- I write unit, integration, and end-to-end tests.
-- I run formatting, lint, and type checks using Prettier, ESLint, Stylelint, and TypeScript.
-- I maintain CI/CD pipelines that validate changes before they reach production.
-- I use Git worktrees to run agents on separate tasks in parallel.`,
+  ai: `- I maintain an \`AGENTS.md\` so agents load only the project documentation they need for each task.
+- I maintain custom skills so agents can run recurring tasks consistently.
+- I maintain a Docker Compose environment so agents can verify changes against the live application and share screenshots or videos that demonstrate the results.
+- I write unit, integration, and end-to-end tests to catch regressions in individual components, their interactions, and complete user workflows.
+- I run Prettier, ESLint, Stylelint, and TypeScript checks to flag formatting, lint, and type issues in agent-generated code.
+- I maintain CI/CD pipelines to validate changes before they reach production.
+- I use separate Git worktrees so agents can work in parallel while keeping each task's changes isolated.`,
   experience: [
     {
       company: "Splunk",
